@@ -1,0 +1,106 @@
+\providecommand{\demopath}{.}
+\definecolor{demogpgauss}{HTML}{1F5F8B}
+\definecolor{demogplaplace}{HTML}{2A9D8F}
+\definecolor{demogpstudentt}{HTML}{7B3294}
+\definecolor{demogpgaussuniform}{HTML}{C0392B}
+\definecolor{demobnngauss}{HTML}{1F5F8B}
+\definecolor{demobnnlaplace}{HTML}{2A9D8F}
+\definecolor{demobnnstudentt}{HTML}{7B3294}
+\definecolor{demobnngaussuniform}{HTML}{C0392B}
+\definecolor{demoxgboost}{HTML}{E69F00}
+\definecolor{demoGU}{HTML}{C0392B}
+\pgfplotsset{
+  demoaxes/.style={
+    xmin=-3, xmax=3, ymin=-8.0, ymax=9.0,
+    grid=major, grid style={gray!20}, axis line style={gray!60}, tick style={gray!60},
+    tick label style={font=\footnotesize}, label style={font=\small}, title style={font=\small},
+    unbounded coords=discard, legend cell align=left,
+    legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  },
+  demoInlier/.style={only marks, mark=*, mark size=0.7pt, gray!60},
+  demoOutlier/.style={only marks, mark=x, mark size=1.4pt, line width=0.4pt, black},
+  demoFlagged/.style={only marks, mark=o, mark size=2.2pt, line width=0.4pt, demoGU},
+  demoF/.style={black, dashed, line width=0.8pt},
+}
+\begin{tikzpicture}
+\begin{groupplot}[demoaxes, group style={group size=2 by 5, horizontal sep=1.2cm, vertical sep=1.5cm},
+  width=7.5cm, height=4.6cm]
+\nextgroupplot[title={GP, Gaussian}, ylabel={$y$}]
+\addplot[demoInlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{0:0}] {\demopath/train.dat};
+\addplot[demoOutlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{1:1}] {\demopath/train.dat};
+\addplot[name path=upper, draw=none, forget plot] table[x=x, y=upper] {\demopath/gp-gauss.dat};
+\addplot[name path=lower, draw=none, forget plot] table[x=x, y=lower] {\demopath/gp-gauss.dat};
+\addplot[fill=demogpgauss, fill opacity=0.2, draw=none, area legend] fill between[of=upper and lower];
+\addplot[demoF] table[x=x, y=f] {\demopath/true-f.dat};
+\addplot[demogpgauss, line width=1.1pt] table[x=x, y=mean] {\demopath/gp-gauss.dat};
+\nextgroupplot[title={BNN, Gaussian}]
+\addplot[demoInlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{0:0}] {\demopath/train.dat};
+\addplot[demoOutlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{1:1}] {\demopath/train.dat};
+\addplot[name path=upper, draw=none, forget plot] table[x=x, y=upper] {\demopath/bnn-gauss.dat};
+\addplot[name path=lower, draw=none, forget plot] table[x=x, y=lower] {\demopath/bnn-gauss.dat};
+\addplot[fill=demobnngauss, fill opacity=0.2, draw=none, area legend] fill between[of=upper and lower];
+\addplot[demoF] table[x=x, y=f] {\demopath/true-f.dat};
+\addplot[demobnngauss, line width=1.1pt] table[x=x, y=mean] {\demopath/bnn-gauss.dat};
+\nextgroupplot[title={GP, Laplace}, ylabel={$y$}]
+\addplot[demoInlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{0:0}] {\demopath/train.dat};
+\addplot[demoOutlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{1:1}] {\demopath/train.dat};
+\addplot[name path=upper, draw=none, forget plot] table[x=x, y=upper] {\demopath/gp-laplace.dat};
+\addplot[name path=lower, draw=none, forget plot] table[x=x, y=lower] {\demopath/gp-laplace.dat};
+\addplot[fill=demogplaplace, fill opacity=0.2, draw=none, area legend] fill between[of=upper and lower];
+\addplot[demoF] table[x=x, y=f] {\demopath/true-f.dat};
+\addplot[demogplaplace, line width=1.1pt] table[x=x, y=mean] {\demopath/gp-laplace.dat};
+\nextgroupplot[title={BNN, Laplace}]
+\addplot[demoInlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{0:0}] {\demopath/train.dat};
+\addplot[demoOutlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{1:1}] {\demopath/train.dat};
+\addplot[name path=upper, draw=none, forget plot] table[x=x, y=upper] {\demopath/bnn-laplace.dat};
+\addplot[name path=lower, draw=none, forget plot] table[x=x, y=lower] {\demopath/bnn-laplace.dat};
+\addplot[fill=demobnnlaplace, fill opacity=0.2, draw=none, area legend] fill between[of=upper and lower];
+\addplot[demoF] table[x=x, y=f] {\demopath/true-f.dat};
+\addplot[demobnnlaplace, line width=1.1pt] table[x=x, y=mean] {\demopath/bnn-laplace.dat};
+\nextgroupplot[title={GP, Student-$t$}, ylabel={$y$}]
+\addplot[demoInlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{0:0}] {\demopath/train.dat};
+\addplot[demoOutlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{1:1}] {\demopath/train.dat};
+\addplot[name path=upper, draw=none, forget plot] table[x=x, y=upper] {\demopath/gp-studentt.dat};
+\addplot[name path=lower, draw=none, forget plot] table[x=x, y=lower] {\demopath/gp-studentt.dat};
+\addplot[fill=demogpstudentt, fill opacity=0.2, draw=none, area legend] fill between[of=upper and lower];
+\addplot[demoF] table[x=x, y=f] {\demopath/true-f.dat};
+\addplot[demogpstudentt, line width=1.1pt] table[x=x, y=mean] {\demopath/gp-studentt.dat};
+\nextgroupplot[title={BNN, Student-$t$}]
+\addplot[demoInlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{0:0}] {\demopath/train.dat};
+\addplot[demoOutlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{1:1}] {\demopath/train.dat};
+\addplot[name path=upper, draw=none, forget plot] table[x=x, y=upper] {\demopath/bnn-studentt.dat};
+\addplot[name path=lower, draw=none, forget plot] table[x=x, y=lower] {\demopath/bnn-studentt.dat};
+\addplot[fill=demobnnstudentt, fill opacity=0.2, draw=none, area legend] fill between[of=upper and lower];
+\addplot[demoF] table[x=x, y=f] {\demopath/true-f.dat};
+\addplot[demobnnstudentt, line width=1.1pt] table[x=x, y=mean] {\demopath/bnn-studentt.dat};
+\nextgroupplot[title={GP, Gaussian--uniform (GU)}, ylabel={$y$}]
+\addplot[demoInlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{0:0}] {\demopath/train.dat};
+\addplot[demoOutlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{1:1}] {\demopath/train.dat};
+\addplot[demoFlagged] table[x=x, y=y] {\demopath/flagged-gp.dat};
+\addplot[name path=upper, draw=none, forget plot] table[x=x, y=upper] {\demopath/gp-gauss-uniform.dat};
+\addplot[name path=lower, draw=none, forget plot] table[x=x, y=lower] {\demopath/gp-gauss-uniform.dat};
+\addplot[fill=demogpgaussuniform, fill opacity=0.2, draw=none, area legend] fill between[of=upper and lower];
+\addplot[demoF] table[x=x, y=f] {\demopath/true-f.dat};
+\addplot[demogpgaussuniform, line width=1.1pt] table[x=x, y=mean] {\demopath/gp-gauss-uniform.dat};
+\nextgroupplot[title={BNN, Gaussian--uniform (GU)}, xlabel={$x$}, legend style={at={(rel axis cs:0.5,-1.03)}, anchor=center, font=\small}]
+\addplot[demoInlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{0:0}] {\demopath/train.dat};
+\addlegendentry{Inlier}
+\addplot[demoOutlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{1:1}] {\demopath/train.dat};
+\addlegendentry{Outlier (true)}
+\addplot[demoFlagged] table[x=x, y=y] {\demopath/flagged-bnn.dat};
+\addlegendentry{Flagged, $P(\text{inlier}) < 0.5$}
+\addplot[name path=upper, draw=none, forget plot] table[x=x, y=upper] {\demopath/bnn-gauss-uniform.dat};
+\addplot[name path=lower, draw=none, forget plot] table[x=x, y=lower] {\demopath/bnn-gauss-uniform.dat};
+\addplot[fill=demobnngaussuniform, fill opacity=0.2, draw=none, area legend] fill between[of=upper and lower];
+\addlegendentry{$\pm 2\sigma$ (latent $f$)}
+\addplot[demoF] table[x=x, y=f] {\demopath/true-f.dat};
+\addlegendentry{True $f$}
+\addplot[demobnngaussuniform, line width=1.1pt] table[x=x, y=mean] {\demopath/bnn-gauss-uniform.dat};
+\addlegendentry{Prediction}
+\nextgroupplot[title={XGBoost}, xlabel={$x$}, ylabel={$y$}]
+\addplot[demoInlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{0:0}] {\demopath/train.dat};
+\addplot[demoOutlier] table[x=x, y=y, restrict expr to domain={\thisrow{outlier}}{1:1}] {\demopath/train.dat};
+\addplot[demoF] table[x=x, y=f] {\demopath/true-f.dat};
+\addplot[demoxgboost, line width=1.1pt] table[x=x, y=mean] {\demopath/xgboost.dat};
+\end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\section*{Synthetic example: scenario 7}
+Scenario 7 of the 1D synthetic example of Park et al.\ (2022): $f(x) = 0.3 + 0.4x + 0.5\sin(2.7x) + 1.1/(1+x^2)$, $x \sim U(-3, 3)$, 300 training points with noise $\varepsilon \sim (1-q)\,\mathcal{N}(0, \sigma^2) + q\,\mathcal{N}(\pm\mu_o, \sigma^2)$, $q = 0.2$, $\mu_o = 5$, $\sigma^2 = 0.417$ (two-sided outliers), and 1000 noise-free test points. One replicate.
+\begin{table}[h]
+\centering
+\caption{Metrics on the noise-free test set ($y = f$). NLPD uses the predictive of $y$ (noise included; for the Gaussian--uniform models, only the Gaussian inlier component), evaluated at the true $f$, for every model; XGBoost has no predictive distribution. R$^2 = 1 - \text{MSE}/\operatorname{Var}(f)$. Best value of each column in bold.}
+\input{metrics-table.tex}
+\end{table}
+\begin{figure}[h]
+\centering
+\resizebox{!}{0.8\textheight}{\input{fits-all.tex}}
+\caption{Fits of every model. Left: Gaussian processes; right: Bayesian neural networks; one row per likelihood, XGBoost at the bottom; data as in the text above. Shaded band: $\pm 2\sigma$ of the latent posterior of $f$ (noise excluded).}
+\end{figure}
+\end{document}

@@ -1,0 +1,17 @@
+\begin{tabular}{llrrrr}
+\toprule
+Family & Likelihood & MSE & MAE & $R^2$ & NLPD \\
+\midrule
+GP & Gaussian & 0.115 & 0.274 & 0.857 & 1.857 \\
+GP & Laplace & 0.012 & 0.094 & 0.985 & 1.268 \\
+GP & Student-$t$ & 0.009 & 0.089 & 0.989 & 1.020 \\
+GP & Gaussian--uniform (GU) & \textbf{0.009} & \textbf{0.084} & \textbf{0.989} & \textbf{0.436} \\
+\midrule
+BNN & Gaussian & 0.115 & 0.267 & 0.857 & 1.840 \\
+BNN & Laplace & 0.020 & 0.119 & 0.976 & 1.284 \\
+BNN & Student-$t$ & 0.014 & 0.094 & 0.983 & 0.839 \\
+BNN & Gaussian--uniform (GU) & 0.017 & 0.113 & 0.979 & 0.524 \\
+\midrule
+\multicolumn{2}{l}{XGBoost} & 0.190 & 0.306 & 0.764 & -- \\
+\bottomrule
+\end{tabular}
